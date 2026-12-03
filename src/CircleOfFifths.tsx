@@ -66,7 +66,6 @@ export const CircleOfFifths = (props: CircleOfFifthsProps) => {
     const classList: string[] = []
 
     if (keyId === selectedKey.replace("#", "s")) {
-      console.log("Pushing!!!");
       classList.push("selected")
     }
 
