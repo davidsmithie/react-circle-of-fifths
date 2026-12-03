@@ -21,9 +21,7 @@ export type CircleOfFifthsProps = {
 
 export const idToSelection = (selectionId, showMajorSharps): CircleOfFifthsSelection => {
   const keyDataObject = CIRCLE_OF_FIFTHS_DATA.find((keyData) => {
-    return keyData.idMajor === selectionId || keyData.idMinor === selectionId 
-            || (keyData.idMinor === "Csm" && selectionId === "Dbm") || (keyData.idMinor === "Gsm" && selectionId === "Abm")
-            || (keyData.idMinor === "Fsm" && selectionId === "Gbm")
+    return keyData.idMajor === selectionId || keyData.idMinor === selectionId             
   })
 
   if (!keyDataObject) {
@@ -67,7 +65,8 @@ export const CircleOfFifths = (props: CircleOfFifthsProps) => {
   const selectionClasses = (keyId) => {
     const classList: string[] = []
 
-    if (keyId === selectedKey) {
+    if (keyId === selectedKey.replace("#", "s")) {
+      console.log("Pushing!!!");
       classList.push("selected")
     }
 
