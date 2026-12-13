@@ -16,10 +16,11 @@ export type CircleOfFifthsProps = {
    */
   handleKeySelection?: (selection: CircleOfFifthsSelection) => void;
   selectedKey: string;
-  showMajorSharps?: boolean;
+  showAllSharps?: boolean;
+  showAllFlats?: boolean;
 };
 
-export const idToSelection = (selectionId, showMajorSharps): CircleOfFifthsSelection => {
+export const idToSelection = (selectionId, showAllSharps, showAllFlats): CircleOfFifthsSelection => {
   const keyDataObject = CIRCLE_OF_FIFTHS_DATA.find((keyData) => {
     return keyData.idMajor === selectionId || keyData.idMinor === selectionId             
   })
@@ -34,7 +35,7 @@ export const idToSelection = (selectionId, showMajorSharps): CircleOfFifthsSelec
   tonic = tonic.replace("s", "#");
   let tonicDisplay = "";
   if (selectedKeyIsMajor) {
-    if (showMajorSharps) {
+    if (showAllSharps) {
       tonicDisplay = keyDataObject.displayMajorSharp;
     } else {
       tonicDisplay = keyDataObject.displayMajor;
@@ -53,12 +54,12 @@ export const idToSelection = (selectionId, showMajorSharps): CircleOfFifthsSelec
 
 export const CircleOfFifths = (props: CircleOfFifthsProps) => {
   //const [selectedKey, setSelectedKey] = useState("")
-  const { selectedKey, showMajorSharps = false } = props;
+  const { selectedKey, showAllSharps = false, showAllFlats = false } = props;
 
   const handleClick = (keySelection: string) => {
 
     if (props.handleKeySelection) {
-      props.handleKeySelection(idToSelection(keySelection, showMajorSharps));
+      props.handleKeySelection(idToSelection(keySelection, showAllSharps, showAllFlats));
     }
   };
 
@@ -136,7 +137,13 @@ export const CircleOfFifths = (props: CircleOfFifthsProps) => {
           const [major_center_x, major_center_y] = polarToCartesian(200, 200, 150, i * 30);
           const [minor_center_x, minor_center_y] = polarToCartesian(200, 200, 100, i * 30);
           const [diminished_center_x, diminished_center_y] = polarToCartesian(200, 200, 65, i * 30);
-          const majorForDisplay = showMajorSharps ? v.displayMajorSharp : v.displayMajor;
+          const majorForDisplay = showAllSharps ? v.displayMajorSharp : v.displayMajor;
+          let minorForDisplay = v.displayRelativeMinor;
+          if (showAllFlats) {
+            minorForDisplay = v.displayRelativeMinorFlat;
+          } else if (showAllSharps) {
+            minorForDisplay = v.displayRelativeMinorSharp;
+          }
           return (
             <>
               <text
@@ -162,7 +169,7 @@ export const CircleOfFifths = (props: CircleOfFifthsProps) => {
                 }}
                 x={minor_center_x} y={minor_center_y}
               >
-                {v.displayRelativeMinor}
+                {minorForDisplay}
               </text>
 
               {/* <text
